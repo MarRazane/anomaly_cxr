@@ -1,4 +1,3 @@
-"""MEDIUM (cached): k x distance-metric grid for both encoders. Skips if the CSV exists; use --force to redo."""
 import argparse
 import itertools
 import numpy as np

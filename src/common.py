@@ -1,4 +1,3 @@
-"""Shared setup for the anomaly-detection analysis. Imported by the numbered scripts."""
 import os
 import hashlib
 from dataclasses import dataclass
@@ -9,30 +8,28 @@ import pandas as pd
 from sklearn.neighbors import NearestNeighbors
 from sklearn.metrics import roc_auc_score
 
-# ------------------------------------------------------------------ edit these two paths
 RESULTS_DIR = Path(os.environ.get(
-    "ANOMALY_RESULTS_DIR", r"C:/Users/razan/OneDrive/Desktop/anomaly_cxr/src/result"))
+    "ANOMALY_RESULTS_DIR", r"/anomaly_cxr/src/result"))
 LABELS_CSV = Path(os.environ.get(
-    "ANOMALY_LABELS_CSV", r"C:/Users/razan/OneDrive/Desktop/anomaly_cxr/src/isbi_project/data/train.csv"))
-# -------------------------------------------------------------------------------------
+    "ANOMALY_LABELS_CSV", r"/anomaly_cxr/src/isbi_project/data/train.csv"))
 CACHE_DIR = RESULTS_DIR / "cache"
 
 NORMAL = "No finding"
 RARE = ["Infiltration", "Calcification", "ILD", "Consolidation", "Atelectasis", "Pneumothorax"]
 K, SEED = 5, 42
-ENCODERS = {"RAD-DINO": "", "ResNet-50": "_resnet"}   # name -> embedding-file suffix
+ENCODERS = {"RAD-DINO": "", "ResNet-50": "_resnet"}  
 
 
 @dataclass
 class Data:
-    test: pd.DataFrame        # deduplicated test set
-    y: np.ndarray             # 0 = normal, 1 = abnormal
-    classes: list             # sorted finding classes present in the test set
-    M: np.ndarray             # (n_images, n_classes) boolean membership
-    is_rare: np.ndarray       # (n_classes,) boolean
-    n_pos: np.ndarray         # positives per class
-    emb: dict                 # encoder -> {"train","val","test"} embedding arrays
-    fingerprint: str          # identifies this exact test set (detects stale caches)
+    test: pd.DataFrame        
+    y: np.ndarray           
+    classes: list            
+    M: np.ndarray             
+    is_rare: np.ndarray       
+    n_pos: np.ndarray        
+    emb: dict                 
+    fingerprint: str         
 
 
 def load_data(verbose=False):
@@ -58,7 +55,7 @@ def load_data(verbose=False):
         print("test images also in train_normal (memory bank):",
               int(test_eval["image_id"].isin(train_normal["image_id"]).sum()))
 
-    keep = ~test_eval["image_id"].duplicated().values          # embeddings are row-aligned
+    keep = ~test_eval["image_id"].duplicated().values        
     test = test_eval[keep].reset_index(drop=True)
     for enc in emb:
         emb[enc]["test"] = emb[enc]["test"][keep]
@@ -79,7 +76,6 @@ def knn_scores(train, query, k=K, metric="euclidean"):
 
 
 def class_aurocs(s, y, M, idx=None):
-    """AUROC of each class's positives vs. all normal images. NaN if a class is absent."""
     if idx is not None:
         s, y, M = s[idx], y[idx], M[idx]
     out = np.full(M.shape[1], np.nan)
@@ -92,13 +88,11 @@ def class_aurocs(s, y, M, idx=None):
 
 
 def group_diff(arr, is_rare):
-    """Common-group mean minus rare-group mean; works on shape (C,) or (B, C)."""
     return np.nanmean(arr[..., ~is_rare], axis=-1) - np.nanmean(arr[..., is_rare], axis=-1)
 
 
 def operating_point(val_scores, abn_test_scores, n_rep=200, seed=SEED + 1):
-    """Threshold = 95th pct of a random half of val normals; specificity on the other half,
-    sensitivity on abnormal test images. Returns means and 2.5/97.5 percentile intervals."""
+
     rng = np.random.default_rng(seed)
     sens, spec = [], []
     for _ in range(n_rep):

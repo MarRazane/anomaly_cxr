@@ -1,6 +1,4 @@
-"""SLOW STEP (run once): bootstrap over test images for both encoders, cached to disk.
-Uses the same resamples for both encoders so encoder differences are paired.
-Re-run only if the splits/embeddings change:  python 01_bootstrap.py --force"""
+
 import argparse
 import numpy as np
 from sklearn.metrics import roc_auc_score

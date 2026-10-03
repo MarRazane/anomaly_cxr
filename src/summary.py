@@ -1,5 +1,4 @@
-"""FAST: main tables (uses the cached bootstrap). Prints everything the paper's Tables I-II need
-and writes final_summary.json, per_class_table.csv and per_class_rows.tex."""
+
 import json
 import numpy as np
 import pandas as pd
