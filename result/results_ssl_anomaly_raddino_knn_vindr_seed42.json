@@ -1,0 +1,54 @@
+{
+  "overall_auroc": 0.6477967209395904,
+  "overall_auprc": 0.7992730434573215,
+  "threshold": 11.787964057922363,
+  "sensitivity_at_threshold": 0.47206303724928367,
+  "specificity_at_threshold": 0.9500471253534402,
+  "per_class_auroc": {
+    "Other lesion": 0.6739099115987385,
+    "Cardiomegaly": 0.6493466045285998,
+    "ILD": 0.7986836581946634,
+    "Pleural effusion": 0.6475762430550925,
+    "Pulmonary fibrosis": 0.6522809860765401,
+    "Pleural thickening": 0.6509609272131194,
+    "Atelectasis": 0.6811399601478745,
+    "Lung Opacity": 0.6472810969862762,
+    "Nodule/Mass": 0.6240213323877157,
+    "Pneumothorax": 0.54373232799246,
+    "Infiltration": 0.6533277643897198,
+    "Consolidation": 0.5972836462940139,
+    "Calcification": 0.7135372216079021,
+    "Aortic enlargement": 0.6564303287117127
+  },
+  "rare_classes": [
+    "Infiltration",
+    "Calcification",
+    "ILD",
+    "Consolidation",
+    "Atelectasis",
+    "Pneumothorax"
+  ],
+  "common_group_mean_auroc": 0.6502259288197243,
+  "rare_group_mean_auroc": 0.6646174297711056,
+  "n_test_positive_per_class": {
+    "Other lesion": 543,
+    "Cardiomegaly": 578,
+    "ILD": 238,
+    "Pleural effusion": 523,
+    "Pulmonary fibrosis": 713,
+    "Pleural thickening": 811,
+    "Atelectasis": 219,
+    "Lung Opacity": 656,
+    "Nodule/Mass": 404,
+    "Pneumothorax": 150,
+    "Infiltration": 343,
+    "Consolidation": 273,
+    "Calcification": 254,
+    "Aortic enlargement": 857
+  },
+  "split_sizes": {
+    "train_normal": 9545,
+    "val_normal": 1061,
+    "test_eval": 2457
+  }
+}
