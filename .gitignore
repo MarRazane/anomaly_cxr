@@ -8,11 +8,14 @@ env/
 __pycache__/
 *.py[cod]
 *.egg-info/
+build/
+dist/
 .ipynb_checkpoints/
 
 data/*
 !data/.gitkeep
 !data/README.md
+runs/
 
 
 *.npy
@@ -40,3 +43,5 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+draft/

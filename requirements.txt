@@ -6,3 +6,6 @@ pandas==2.3.2
 matplotlib==3.10.6
 numpy==2.3.3
 Pillow==11.3.0
+
+# Shared CLI and notebook workflow.
+-e .

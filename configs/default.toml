@@ -1,0 +1,6 @@
+# Only change these paths if your data is stored elsewhere.
+# Paths are relative to this file. Experiment settings have built-in defaults.
+[paths]
+labels_csv = "../data/vinbigdata/train.csv"
+image_dir = "../data/vinbigdata/train"
+run_dir = "../runs/default"
