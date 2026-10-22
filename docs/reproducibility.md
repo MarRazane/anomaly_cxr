@@ -1,7 +1,7 @@
 # Reproducibility notes
 
 
-This restructuring preserves the existing experiment; methodology improvements are a separate next step:
+The shared workflow follows the existing experiment. These are the settings to keep in mind when reproducing it:
 
 - **Normal-only** applies to downstream memory-bank construction and threshold calibration. The pretrained encoders were not restricted to normal images.
 - Normal labels require the image-level union of reader labels to equal `{"No finding"}`. Normal images are split 90/10 with seed 42. Abnormal images are sampled up to 100 per class and deduplicated for evaluation.
