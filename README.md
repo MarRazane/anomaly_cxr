@@ -38,3 +38,21 @@ anomaly-cxr run     # Run the experiment once data is available
 The full run prepares splits, extracts embeddings, computes the results, and saves tables and figures in `runs/default/`. Matching splits, embeddings, and caches are reused on reruns. Model weights download on first extraction. The code uses a GPU when available and otherwise runs on CPU.
 
 The original scripts are kept unchanged, including their original machine-specific paths. The new CLI uses the shared configuration for new runs.
+
+## Notebooks
+
+```bash
+jupyter lab notebooks
+```
+
+The original [Anomaly_cxr.ipynb](notebooks/Anomaly_cxr.ipynb) stays as it is. The numbered notebooks make it easier to run individual stages using the shared code:
+
+| Notebook | Purpose |
+| --- | --- |
+| [00_overview](notebooks/00_overview.ipynb) | View saved results |
+| [01_prepare_data](notebooks/01_prepare_data.ipynb) | Prepare splits and inspect class frequencies |
+| [02_extract_embeddings](notebooks/02_extract_embeddings.ipynb) | Extract both encoders |
+| [03_evaluate](notebooks/03_evaluate.ipynb) | Calculate estimates and save tables |
+| [04_ablation_and_figures](notebooks/04_ablation_and_figures.ipynb) | Compare scoring settings and create figures |
+
+Use the Python kernel from `.venv`. See the [notebook guide](notebooks/README.md) for details.
