@@ -19,15 +19,29 @@ from .artifacts import (
 from .data import read_labels, read_splits
 
 
+# Bump this whenever image preprocessing changes. It is part of the extraction
+# signature, so cached embeddings made with older preprocessing are never reused.
+PREPROCESSING_VERSION = "v2-monochrome1-inverted"
+PREPROCESSING_DESCRIPTION = (
+    "MONOCHROME1 inverted to MONOCHROME2 polarity, then per-image min-max to uint8 RGB "
+    "(no VOI LUT, no rescale-slope/intercept correction)"
+)
+
+
 def load_dicom_as_image(path):
     try:
         import pydicom
     except ImportError as error:
         raise ImportError("Install the project: pip install -r requirements.txt") from error
-    arr = pydicom.dcmread(path).pixel_array.astype(np.float32)
+    ds = pydicom.dcmread(path)
+    arr = ds.pixel_array.astype(np.float32)
     if arr.ndim != 2:
         raise ValueError(f"Expected a single grayscale DICOM frame: {path}")
-    # Keep historical behavior: no VOI LUT, inversion, or rescale-slope/intercept correction.
+    # MONOCHROME1 stores low values as white. Invert so every image has the same
+    # polarity (bone bright, air dark). v1 skipped this step; see PREPROCESSING_VERSION.
+    if getattr(ds, "PhotometricInterpretation", "MONOCHROME2") == "MONOCHROME1":
+        arr = arr.max() - arr
+    # Otherwise unchanged from v1: no VOI LUT or rescale-slope/intercept correction.
     arr = arr - arr.min()
     if arr.max() > 0:
         arr = arr / arr.max()
@@ -132,6 +146,7 @@ def extract(cfg, encoder="all", splits=None, force=False):
                     "seed": cfg.data["seed"],
                     "encoder": encoder_name,
                     "versions": versions(),
+                    "preprocessing": PREPROCESSING_VERSION,
                 }
             )
             metadata_path = destination.with_suffix(".json")
@@ -178,7 +193,8 @@ def extract(cfg, encoder="all", splits=None, force=False):
                     "array_sha256": digest_file(destination),
                     "request_sha256": signature,
                     "shape": list(embeddings.shape),
-                    "preprocessing": "per-image min-max to uint8 RGB",
+                    "preprocessing": PREPROCESSING_DESCRIPTION,
+                    "preprocessing_version": PREPROCESSING_VERSION,
                     **provenance,
                 },
             )
